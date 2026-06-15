@@ -8,31 +8,61 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <style>
-        /* ANIMASI TRANSISI HALAMAN */
+        /* ==================================================
+           1. ANIMASI TRANSISI HALAMAN
+           ================================================== */
         body { animation: fadeInPage 0.6s cubic-bezier(0.25, 0.8, 0.25, 1) forwards; opacity: 0; background-color: #f8f9fa; }
         @keyframes fadeInPage { 0% { opacity: 0; transform: translateY(20px); } 100% { opacity: 1; transform: translateY(0); } }
         .page-leave { animation: fadeOutPage 0.4s cubic-bezier(0.25, 0.8, 0.25, 1) forwards !important; }
         @keyframes fadeOutPage { 0% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(-20px); } }
 
-        /* ANIMASI HOVER NAVBAR */
+        /* ==================================================
+           2. ANIMASI HOVER NAVBAR (TANPA GARIS BAWAH)
+           ================================================== */
         .navbar-brand, .profile-img-svg { transition: transform 0.3s ease; }
         .navbar-brand:hover, .dropdown-toggle:hover .profile-img-svg { transform: scale(1.05); }
-        .nav-link { transition: all 0.3s ease; position: relative; }
-        .nav-link::after { content: ''; position: absolute; width: 0; height: 2px; bottom: 0; left: 50%; background-color: #ffc107; transition: all 0.3s ease; transform: translateX(-50%); }
-        .nav-link:hover::after, .nav-link.active::after { width: 70%; }
-        .nav-link:hover { color: #ffc107 !important; transform: translateY(-2px); }
+        
+        /* Animasi warna kuning pada teks menu saat di-hover atau aktif */
+        .nav-link { transition: all 0.3s ease; }
+        .nav-link:hover, .nav-link.active { color: #ffc107 !important; }
+        .nav-link:hover { transform: translateY(-2px); }
+
         .dropdown-item { transition: all 0.2s ease; }
         .dropdown-item:hover { background-color: rgba(255, 255, 255, 0.1) !important; padding-left: 1.5rem; color: #ffc107 !important; }
-        .profile-img-svg { width: 35px; height: 35px; fill: #fff; background-color: #6c757d; border-radius: 50%; padding: 5px; }
 
-        /* CSS KHUSUS ABOUT */
-        .social-btn { transition: all 0.3s ease; border: none; border-radius: 12px; }
-        .btn-instagram { background-color: #e1306c; color: white; }
-        .btn-instagram:hover { background-color: #b82352; color: white; transform: translateY(-5px) scale(1.05); box-shadow: 0 10px 20px rgba(225, 48, 108, 0.3); }
-        .btn-whatsapp { background-color: #25d366; color: white; }
-        .btn-whatsapp:hover { background-color: #1ea850; color: white; transform: translateY(-5px) scale(1.05); box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3); }
-        .btn-youtube { background-color: #ff0000; color: white; }
-        .btn-youtube:hover { background-color: #cc0000; color: white; transform: translateY(-5px) scale(1.05); box-shadow: 0 10px 20px rgba(255, 0, 0, 0.3); }
+        /* ==================================================
+           3. ANIMASI HOVER TOMBOL & KOTAK PENCARIAN
+           ================================================== */
+        .btn { transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 6px 15px rgba(0,0,0,0.2); }
+
+        .input-group { transition: all 0.3s ease; }
+        .input-group:focus-within, .input-group:hover { transform: translateY(-3px) scale(1.01); box-shadow: 0 15px 30px rgba(0,0,0,0.25) !important; }
+
+        /* ==================================================
+           4. ANIMASI HOVER KARTU
+           ================================================== */
+        .category-card { transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); text-decoration: none; }
+        .category-card:hover { transform: translateY(-10px) scale(1.03); box-shadow: 0 15px 30px rgba(0,0,0,0.1) !important; }
+        .category-card .icon-box { transition: transform 0.4s ease; }
+        .category-card:hover .icon-box { transform: rotate(10deg) scale(1.1); }
+
+        .viral-card { border: none; border-radius: 15px; overflow: hidden; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .viral-card:hover { transform: translateY(-10px); box-shadow: 0 15px 35px rgba(0,0,0,0.15) !important; }
+        .viral-img-container { position: relative; overflow: hidden; }
+        .viral-card img { height: 220px; object-fit: cover; transition: transform 0.6s ease; }
+        .viral-card:hover img { transform: scale(1.08); }
+        
+        .viral-badge { position: absolute; top: 15px; left: 15px; z-index: 10; background: #dc3545; color: white; padding: 6px 12px; font-weight: bold; border-radius: 30px; font-size: 0.85rem; }
+
+        /* ==================================================
+           5. LAYOUT DASAR
+           ================================================== */
+        .hero-section { background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?q=80&w=1920&auto=format&fit=crop') no-repeat center center; background-size: cover; color: white; padding: 100px 0; }
+        .search-results-box { position: absolute; width: calc(100% - 24px); left: 12px; max-height: 300px; overflow-y: auto; z-index: 1050; background: white; border-radius: 0 0 10px 10px; box-shadow: 0 10px 25px rgba(0,0,0,0.15); border: 1px solid #e0e0e0; border-top: none; }
+        .search-item { display: flex; align-items: center; padding: 12px; border-bottom: 1px solid #eee; text-decoration: none; color: #333; transition: all 0.2s ease; }
+        .search-item:hover { background-color: #f8f9fa; padding-left: 20px; }
+        .search-item img { width: 50px; height: 50px; object-fit: cover; border-radius: 6px; margin-right: 15px; }
     </style>
 </head>
 <body>

@@ -17,20 +17,39 @@
         /* ANIMASI HOVER NAVBAR */
         .navbar-brand, .profile-img-svg { transition: transform 0.3s ease; }
         .navbar-brand:hover, .dropdown-toggle:hover .profile-img-svg { transform: scale(1.05); }
-        .nav-link { transition: all 0.3s ease; position: relative; }
-        .nav-link::after { content: ''; position: absolute; width: 0; height: 2px; bottom: 0; left: 50%; background-color: #ffc107; transition: all 0.3s ease; transform: translateX(-50%); }
-        .nav-link:hover::after, .nav-link.active::after { width: 70%; }
-        .nav-link:hover { color: #ffc107 !important; transform: translateY(-2px); }
+
+        /* pastikan semua item navbar rata tengah */
+        .navbar-nav { align-items: center; }
+
+        /* samakan tampil/ukuran antara .nav-link dan .dropdown-toggle */
+        .navbar-nav .nav-link,
+        .navbar-nav > .nav-item > .dropdown-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: .35rem;
+            padding: .375rem .5rem;
+            height: 38px;
+            line-height: 1;
+            transition: color 0.2s ease, transform 0.25s ease;
+        }
+
+        /* hover naik hanya ketika kursor langsung di atas anchor */
+        .nav-link:hover, .nav-link.active { color: #ffc107 !important; transform: translateY(-2px); }
+        .navbar-nav > .nav-item > .dropdown-toggle:hover { color: #ffc107 !important; transform: translateY(-2px); }
+
+        /* untuk dropdown toggle yang bukan .nav-link: beri tampilan konsisten */
+        .navbar .dropdown-toggle { color: #fff; text-decoration: none; background: transparent; border: 0; }
+
         .dropdown-item { transition: all 0.2s ease; }
         .dropdown-item:hover { background-color: rgba(255, 255, 255, 0.1) !important; padding-left: 1.5rem; color: #ffc107 !important; }
+
         .btn { transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); }
         .btn:hover { transform: translateY(-3px); box-shadow: 0 6px 15px rgba(0,0,0,0.2); }
-        
-        .profile-img-svg { width: 35px; height: 35px; fill: #fff; background-color: #6c757d; border-radius: 50%; padding: 5px; }
 
-        /* CSS KHUSUS TASK */
-        .task-card { border: none; border-radius: 15px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); transition: transform 0.3s ease; }
-        .task-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1); }
+        /* hindari meng-cancel transform global saat dropdown terbuka; tetap ubah warna */
+        .dropdown:hover > a { color: #ffc107 !important; }
+
+        .profile-img-svg { width: 35px; height: 35px; fill: #fff; background-color: #6c757d; border-radius: 50%; padding: 5px; }
     </style>
 </head>
 <body>
@@ -55,7 +74,7 @@
                     <li class="nav-item"><a class="nav-link px-2" href="/umkm/beranda"><i class="bi bi-house-door me-1"></i>Home</a></li>
                     <li class="nav-item"><a class="nav-link active px-2" href="/umkm/task"><i class="bi bi-clipboard-check me-1"></i>Task</a></li>
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle px-2" href="#" id="navbarDropdownUMKM" role="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-shop me-1"></i>UMKM</a>
+                        <a class="px-2 dropdown-toggle text-white text-decoration-none" href="#" id="navbarDropdownUMKM" role="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-shop me-1"></i>UMKM</a>
                         <ul class="dropdown-menu dropdown-menu-dark shadow border-0" aria-labelledby="navbarDropdownUMKM">
                             <li><a class="dropdown-item py-2" href="/umkm/kategori/kuliner">Kuliner & Jajanan</a></li>
                             <li><a class="dropdown-item py-2" href="/umkm/kategori/fashion">Fashion & Gaya</a></li>

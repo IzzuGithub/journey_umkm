@@ -65,7 +65,8 @@ if (isset($parsed_url['query'])) {
 $path_rtrim = rtrim($path_raw, '/');
 $is_specific_route = false;
 
-if ($path_rtrim === '/umkm/crud' || preg_match('/\/umkm\/kategori\/([^?\/]+)/', $request_uri) || $path_rtrim === '/umkm/admin' || $path_rtrim === '/umkm/beranda') {
+// PERBAIKAN: Menambahkan regex pengecekan untuk '/umkm/detail/ID_ANGKA'
+if ($path_rtrim === '/umkm/crud' || preg_match('/\/umkm\/kategori\/([^?\/]+)/', $request_uri) || $path_rtrim === '/umkm/admin' || $path_rtrim === '/umkm/beranda' || preg_match('/\/umkm\/detail\/([0-9]+)/', $request_uri)) {
     
     $is_specific_route = true;
 
@@ -76,20 +77,16 @@ if ($path_rtrim === '/umkm/crud' || preg_match('/\/umkm\/kategori\/([^?\/]+)/', 
         exit();
     }
 
-    // --- BAGIAN INI YANG SEBELUMNYA HILANG ---
     // Memanggil Controller utama untuk UI UMKM
     require_once __DIR__ . '/app/controllers/UmkmController.php';
     $controller = new UmkmController();
 
     // A. JALUR HALAMAN PANEL CRUD
     if ($path_rtrim === '/umkm/crud') {
-        
-        // --- PROTEKSI ROLE ADMIN ---
         if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
             include __DIR__ . '/app/views/akses-ditolak.php';
             exit();
         }
-
         if (isset($_POST['save'])) {
             if (!empty($_POST['id'])) {
                 $controller->edit($_POST['id'], $_POST);
@@ -124,21 +121,32 @@ if ($path_rtrim === '/umkm/crud' || preg_match('/\/umkm\/kategori\/([^?\/]+)/', 
         }
         exit();
 
-    // C. JALUR BARU HALAMAN BERANDA ADMIN
+    // C. JALUR BARU: HALAMAN DETAIL MASING-MASING UMKM (TENTANG & RATING REVIEW)
+    // Di sinilah `detail_view.php` dipanggil!
+    } elseif (preg_match('/\/umkm\/detail\/([0-9]+)/', $request_uri, $matches)) {
+        $id_umkm = $matches[1];
+        $umkm = $controller->show($id_umkm); // Mengambil data spesifik berdasarkan ID
+
+        if (!$umkm) {
+            // Jika ID di URL tidak ada di database, lemparkan ke halaman 404
+            include __DIR__ . '/app/views/404.php';
+        } else {
+            // Jika data ditemukan, tampilkan detail_view.php
+            include __DIR__ . '/app/views/detail_view.php';
+        }
+        exit();
+
+    // D. JALUR BARU HALAMAN BERANDA ADMIN
     } elseif ($path_rtrim === '/umkm/admin') {
-        
-        // --- PROTEKSI ROLE ADMIN ---
         if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
             include __DIR__ . '/app/views/akses-ditolak.php';
             exit();
         } 
-
-        // Error "getViralProducts on null" tidak akan terjadi lagi karena $controller sudah dideklarasikan di atas
         $umkm_viral = $controller->getViralProducts();
         include __DIR__ . '/app/views/beranda-admin.php';
         exit();
 
-    // D. JALUR HALAMAN BERANDA UTAMA USER UMUM
+    // E. JALUR HALAMAN BERANDA UTAMA USER UMUM
     } elseif ($path_rtrim === '/umkm/beranda') {
         $umkm_viral = $controller->getViralProducts();
         include __DIR__ . '/app/views/beranda.php';
